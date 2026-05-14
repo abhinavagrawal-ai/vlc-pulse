@@ -1,0 +1,32 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ── Project runtime files (user-specific, never commit) ──────────────────────
+lecture_history.db
+vlc_overlay.log
+overlay_config.json
+overlay_config.json.tmp
+
+# ── VLC backup (created by auto-configure, stays local) ──────────────────────
+vlcrc.overlay_backup
+*.overlay_backup
+*.overlay_tmp
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── IDEs ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

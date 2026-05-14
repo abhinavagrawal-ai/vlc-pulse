@@ -1,0 +1,128 @@
+VLC Progress Overlay — Setup Guide  (v8.1 — Production Stable)
+==============================================================
+
+QUICK START
+-----------
+1. Double-click START_OVERLAY.bat
+2. A setup wizard opens on first run — click "Auto-Configure VLC"
+3. Close and reopen VLC completely
+4. Click "Continue →"
+
+The widget appears floating in the bottom-right corner of your screen.
+That's all. No manual VLC settings required.
+
+REQUIREMENTS
+------------
+• Python 3.8 or newer  →  python.org  (check "Add Python to PATH" during install)
+• VLC media player     →  videolan.org/vlc
+• Windows 7 or newer
+• PyQt6, requests, Pillow  (all auto-installed on first run)
+
+HOW THE AUTO-CONFIGURE WORKS
+------------------------------
+On first run the wizard patches VLC's config file (vlcrc) directly to:
+  - Back up the original vlcrc as vlcrc.overlay_backup (your settings are safe)
+  - Enable the built-in HTTP interface
+  - Set the HTTP password used by this overlay
+  - Confirm port 8080
+
+You do not need to touch VLC's Preferences at all.
+
+CONTROLS
+---------
+Drag           — move the widget anywhere on screen
+Scroll wheel   — resize the widget (min 110 px / max 280 px)
+Double-click   — toggle Focus Mode on/off
+Right-click    — menu: Focus Mode / View History / Settings / Exit
+
+SETTINGS DIALOG
+---------------
+Right-click → "Settings" opens a full preferences panel:
+  • Widget size (live preview)
+  • VLC HTTP port (default 8080)
+  • VLC password (show/hide toggle)
+  • Focus mode toggle
+  • Milestone messages on/off
+Changes apply immediately without restarting.
+
+SYSTEM TRAY ICON
+----------------
+A tray icon appears in the system notification area showing the current
+progress percentage and color. Right-click it for:
+  • Show / Hide overlay
+  • Settings
+  • Exit
+
+FOCUS MODE
+-----------
+Widget fades OUT smoothly while VLC is playing (ease-out cubic).
+Widget fades back IN when you pause or stop (300 ms debounce prevents
+flicker during scrubbing/seeking).
+
+PAUSE ANNOTATION
+----------------
+When VLC is paused for more than 10 seconds, the sub-text changes
+from "X:XX left" to "+2m paused".
+
+COLORS
+-------
+Blue   (0–50%)   = still early
+Amber  (50–75%)  = getting there
+Green  (75–100%) = almost done / done!
+
+HISTORY
+--------
+Right-click → "View History"
+
+A lecture counts as complete when:
+  • You've reached ≥95% of the video   AND
+  • You've actually played ≥50% of the total duration
+
+MILESTONE MESSAGES
+-------------------
+Optional toast messages at 25%, 50%, 75%, and completion.
+Can be turned off in Settings → "Milestone toasts".
+
+FILES CREATED NEXT TO THE SCRIPT
+----------------------------------
+  overlay_config.json      — saves size, position, port, password, focus mode
+  lecture_history.db       — SQLite database of completed lectures
+  vlc_overlay.log          — full log of every session
+  vlcrc.overlay_backup     — backup of your original VLC config (created once)
+
+CONFIG REFERENCE (overlay_config.json)
+----------------------------------------
+  {
+    "size":            170,
+    "x":               -1,
+    "y":               -1,
+    "focus_mode":      false,
+    "vlc_password":    "vlc",
+    "port":            8080,
+    "show_milestones": true
+  }
+
+TROUBLESHOOTING
+----------------
+
+"Auth error — see log":
+  → Quick fix: delete overlay_config.json and restart to re-run setup wizard
+  → Or open Settings (right-click) and update the VLC password field
+
+"Python not found" (shown by START_OVERLAY.bat):
+  → Install Python 3.8+ from python.org, check "Add Python to PATH"
+  → Restart your computer, then double-click START_OVERLAY.bat again
+
+Widget stuck at 0%:
+  → Pause and play the video once
+  → Make sure VLC is not minimised to the system tray
+
+"Dependency Error" at startup:
+  → Run:  pip install PyQt6 requests Pillow
+
+MANUAL VLC CONFIG (fallback if auto-configure fails)
+------------------------------------------------------
+1. VLC → Tools → Preferences → Show All Settings
+2. Interface → Main interfaces → CHECK "Web"
+3. Main interfaces → Lua → set Password = vlc, Port = 8080
+4. Save, then close and reopen VLC
